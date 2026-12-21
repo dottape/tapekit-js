@@ -35,11 +35,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.22.1'
+          node-version: '26.15.1'
           package-manager-cache: false
       - name: Install build tools
         run: |
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@5.9.3
           echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: npm test
       - run: npm run test:package
@@ -63,11 +63,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.22.1'
+          node-version: '26.15.1'
           package-manager-cache: false
       - name: Install build tools
         run: |
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@5.9.3
           echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
       - id: publish
         working-directory: .

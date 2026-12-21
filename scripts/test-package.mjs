@@ -8,7 +8,7 @@ const root = process.cwd();
 const dir = mkdtempSync(join(tmpdir(), 'tapekit-consumer-'));
 const npm = (...args) => execFileSync(process.execPath, [process.env.npm_execpath, ...args], { encoding: 'utf8' });
 try {
-  const [tarball] = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
+  const [tarball] = Object.values(JSON.parse(npm('pack', '--json', '--pack-destination', dir)));
   const files = tarball.files.map(file => file.path);
   for (const path of ['README.md', 'LICENSE', 'package.json', 'dist/reader.js', 'dist/reader.d.ts']) {
     assert.ok(files.includes(path), path);

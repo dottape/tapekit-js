@@ -67,7 +67,7 @@ Tests generate their own PCM and archive fixtures without network access. They c
 
 ## Verify the npm package
 
-Use Node.js 24 and npm 11 from a clean checkout. The build uses the TypeScript compiler on your PATH. The following commands provide TypeScript 5.9.3 temporarily without adding it to the project.
+Use Node.js 26 and npm 12 from a clean checkout. The build uses the TypeScript compiler on your PATH. The following commands provide TypeScript 5.9.3 temporarily without adding it to the project.
 
 ```sh
 npm test
