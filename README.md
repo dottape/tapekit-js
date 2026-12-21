@@ -2,7 +2,7 @@
 
 [Unstream](https://unstream.app/) developed and maintains this library for [DotTape](https://dottape.dev/). It works independently of the Unstream player.
 
-Read a local DotTape archive, check its structure and media, and access both sides, artwork and audio bytes. Version 0.1.0 is a source release with no runtime package dependencies.
+Read a local DotTape archive, check its structure and media, and access both sides, artwork and audio bytes. Version 0.1.1 is a source release with no runtime package dependencies.
 
 ## Read a file
 
