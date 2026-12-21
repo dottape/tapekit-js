@@ -86,5 +86,5 @@ jobs:
           TAG: ${{ needs.publish.outputs.tag }}
           PREVIOUS: ${{ needs.publish.outputs.previous }}
         run: |
-          gh release create "$TAG" --repo "$GITHUB_tapekit-jsSITORY" --target "$GITHUB_SHA" \
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --generate-notes --notes-start-tag "$PREVIOUS" --title "@dottape/tapekit-js $TAG"
