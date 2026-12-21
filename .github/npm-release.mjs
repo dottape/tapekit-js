@@ -31,7 +31,7 @@ if (process.argv[2] !== '--publish') {
 }
 const registry = 'https://registry.npmjs.org/';
 async function manifest() {
-  const res = await fetch(registry + pkg.name.replace('/', '%2f'), { signal: AbortSignal.timeout(15000) });
+  const res = await fetch(registry + encodeURIComponent(pkg.name), { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw Error('npm registry returned ' + res.status);
   return res.json();
 }
