@@ -2,15 +2,21 @@
 
 [Unstream](https://unstream.app/) developed and maintains this library for [DotTape](https://dottape.dev/). It works independently of the Unstream player.
 
-Read a local DotTape archive, check its structure and media, and access both sides, artwork and audio bytes. Version 0.1.1 is a source release with no runtime package dependencies.
+Read a local DotTape archive, check its structure and media, and access both sides, artwork and audio bytes. The npm package ships compiled ESM and TypeScript declarations with no runtime dependencies.
 
 ## Read a file
 
-Use Node.js 24 from the repository root. Save this example as `read.mjs` and run `node read.mjs example.tape` with a local file that fits in memory.
+Use Node.js 24 or later.
+
+```sh
+npm install @dottape/tapekit-js
+```
+
+Save this example as `read.mjs` and run `node read.mjs example.tape` with a local file that fits in memory.
 
 ```js
 import { readFile } from 'node:fs/promises';
-import { readTape } from './src/reader.ts';
+import { readTape } from '@dottape/tapekit-js';
 
 const tape = await readTape(await readFile(process.argv[2]));
 console.log(tape.manifest.title, tape.codec, tape.editionDigest);
@@ -25,7 +31,9 @@ for (const side of tape.manifest.sides) {
 }
 ```
 
-Node 24 runs the TypeScript source directly outside `node_modules`. Use a checkout or vendor the entire `src` tree together. For browsers, bundle `src/reader.ts` with TypeScript support and run in a secure context with Web Crypto and Ed25519 support. The filesystem CLI requires Node. The tests here run on Node.
+Node loads the compiled package without a TypeScript loader. For browsers, bundle the ESM entry point and run in a secure context with Web Crypto and Ed25519 support. The tests here run on Node.
+
+Source consumers can still use `./src/reader.ts` from a checkout or vendor the entire `src` tree together. Node 24 runs the TypeScript source directly outside `node_modules`.
 
 ## Reader contract
 
@@ -40,7 +48,7 @@ The reader does not decode or play audio. Treat metadata as untrusted display te
 
 ## Extract to a local staging directory
 
-Create a private empty directory first, then run the CLI.
+The filesystem CLI is available in the source checkout only. From the repository root create a private empty directory, then run the CLI.
 
 ```sh
 mkdir stage
@@ -56,6 +64,18 @@ node --test test/reader.test.mjs
 ```
 
 Tests generate their own PCM and archive fixtures without network access. They cover a valid v0.1 tape, silence, invalid inputs, corruption, and extraction into an empty directory.
+
+## Verify the npm package
+
+Use Node.js 24 and npm 11 from a clean checkout. The build uses the TypeScript compiler on your PATH. The following commands provide TypeScript 5.9.3 temporarily without adding it to the project.
+
+```sh
+npm test
+npm exec --package=typescript@5.9.3 -- npm run test:package
+npm exec --package=typescript@5.9.3 -- npm pack
+```
+
+The package test builds a tarball, checks its file list and installs it offline into a temporary project with lifecycle scripts disabled. It type-checks a consumer and runs the emitted JavaScript with Node's TypeScript support disabled. The final command creates the release tarball in the checkout. Review its contents before publishing.
 
 ## License
 

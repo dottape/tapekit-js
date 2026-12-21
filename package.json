@@ -1,11 +1,28 @@
 {
   "name": "@dottape/tapekit-js",
-  "version": "0.1.1",
-  "private": true,
-  "description": "A local .tape archive reader for TypeScript",
+  "version": "0.1.2",
+  "description": "A local .tape archive reader for JavaScript and TypeScript",
   "license": "Apache-2.0",
+  "author": "Unstream (https://unstream.app/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dottape/tapekit-js.git"
+  },
+  "publishConfig": { "access": "public" },
   "type": "module",
-  "exports": "./src/reader.ts",
+  "files": ["dist/**/*.js", "dist/**/*.d.ts"],
+  "types": "./dist/reader.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/reader.d.ts",
+      "import": "./dist/reader.js"
+    }
+  },
   "engines": { "node": ">=24" },
-  "scripts": { "test": "node --test test/*.test.mjs" }
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "test:package": "node scripts/test-package.mjs"
+  }
 }
