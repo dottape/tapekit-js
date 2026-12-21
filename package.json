@@ -11,6 +11,8 @@
   "publishConfig": { "access": "public" },
   "type": "module",
   "files": ["dist/**/*.js", "dist/**/*.d.ts"],
+  "main": "./dist/reader.js",
+  "module": "./dist/reader.js",
   "types": "./dist/reader.d.ts",
   "exports": {
     ".": {

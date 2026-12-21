@@ -1,0 +1,90 @@
+name: Publish JavaScript SDK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/build.mjs'
+      - 'package.json'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/build.mjs'
+      - 'package.json'
+      - .github/workflows/publish-npm.yml
+      - .github/npm-release.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  queue: max
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install build tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: npm test
+      - run: npm run test:package
+      - run: node .github/npm-release.mjs
+
+  publish:
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'dottape/tapekit-js'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      tag: ${{ steps.publish.outputs.tag }}
+      previous: ${{ steps.publish.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install build tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - id: publish
+        working-directory: .
+        run: node .github/npm-release.mjs --publish
+
+  changelog:
+    needs: publish
+    if: needs.publish.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Tag verified package and generate release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.publish.outputs.tag }}
+          PREVIOUS: ${{ needs.publish.outputs.previous }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_tapekit-jsSITORY" --target "$GITHUB_SHA" \
+            --generate-notes --notes-start-tag "$PREVIOUS" --title "@dottape/tapekit-js $TAG"
