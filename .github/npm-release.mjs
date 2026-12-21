@@ -23,7 +23,7 @@ const tag = prefix + version;
 if (git('tag', '-l', tag)) throw Error('A newer commit has already been released');
 npm('version', version, '--allow-same-version', '--ignore-scripts', '--no-git-tag-version');
 npm('run', 'prepack');
-const [pack] = JSON.parse(npm('pack', '--json', '--ignore-scripts'));
+const [pack] = Object.values(JSON.parse(npm('pack', '--json', '--ignore-scripts')));
 const integrity = 'sha512-' + createHash('sha512').update(readFileSync(pack.filename)).digest('base64');
 if (process.argv[2] !== '--publish') {
   console.log('Dry run', pkg.name, version, pack.files.map(x => x.path));
