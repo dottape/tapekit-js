@@ -179,7 +179,7 @@ function checkPng(bytes: Uint8Array, path: string) {
   let dataSize: number | undefined;
   let pastData = false;
   let palette = false;
-  for (let offset = 8; offset + 12 <= bytes.length;) {
+  for (let offset = 8; offset + 12 <= view.byteLength;) {
     const length = u32(offset);
     const end = offset + 8 + length;
     check(end + 4 <= bytes.length, invalid);
