@@ -39,7 +39,7 @@ jobs:
           package-manager-cache: false
       - name: Install build tools
         run: |
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@7.1.2
           echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: npm test
       - run: npm run test:package
@@ -67,7 +67,7 @@ jobs:
           package-manager-cache: false
       - name: Install build tools
         run: |
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund npm@12.2.3 typescript@7.1.2
           echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
       - id: publish
         working-directory: .

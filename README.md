@@ -67,12 +67,12 @@ Tests generate their own PCM and archive fixtures without network access. They c
 
 ## Verify the npm package
 
-Use Node.js 26 and npm 12 from a clean checkout. The build uses the TypeScript compiler on your PATH. The following commands provide TypeScript 5.9.3 temporarily without adding it to the project.
+Use Node.js 26 and npm 12 from a clean checkout. The build uses the TypeScript compiler on your PATH. The following commands provide TypeScript 7.1.2 temporarily without adding it to the project.
 
 ```sh
 npm test
-npm exec --package=typescript@5.9.3 -- npm run test:package
-npm exec --package=typescript@5.9.3 -- npm pack
+npm exec --package=typescript@7.1.2 -- npm run test:package
+npm exec --package=typescript@7.1.2 -- npm pack
 ```
 
 The package test builds a tarball, checks its file list and installs it offline into a temporary project with lifecycle scripts disabled. It type-checks a consumer and runs the emitted JavaScript with Node's TypeScript support disabled. The final command creates the release tarball in the checkout. Review its contents before publishing.
