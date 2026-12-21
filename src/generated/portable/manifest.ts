@@ -1,3 +1,4 @@
+import { jsonTokens } from '../../json-tokens.ts';
 import { crc32 } from './archive.ts';
 import { cassetteFormat } from './capacity.ts';
 
@@ -90,7 +91,7 @@ export function readJson(entries: Map<string, Uint8Array>, path: string): unknow
   // JSON.parse checks grammar, but discards earlier duplicate keys and rounds numbers.
   // Inspect the original tokens before trusting the resulting object.
   const stack: Set<string>[] = [];
-  for (const [token] of source.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}[\]]|-?\d[\d.eE+-]*/g)) {
+  for (const token of jsonTokens(source)) {
     if (token === '{' || token === '[') {
       check(stack.length < 16, `${path} exceeds the nesting limit.`);
       stack.push(new Set());

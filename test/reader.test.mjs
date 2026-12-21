@@ -76,6 +76,22 @@ test('reads PCM bytes by ID and keeps intentional silence', async () => {
   assert.deepEqual(result.manifest.sides[1].items, [{ kind: 'silence', durationMs: 10 }]);
 });
 
+test('keeps escaped string contents separate from manifest structure', async () => {
+  const title = 'A "quote" \\ [1.5, {"key": -1e2}] \u2028 end';
+  const result = await readTape(fixture({ title }));
+  assert.equal(result.manifest.title, title);
+});
+
+test('rejects duplicate decoded keys and unsafe literals after escaped strings', async () => {
+  const raw = tail => fixture({}, { 'manifest.json': Buffer.from(
+    '{"version":"0.1","title":' + JSON.stringify('"\\'.repeat(8192)) + ',' + tail + '}'
+  ) });
+  await assert.rejects(readTape(raw('"ti\\u0074le" \n : "duplicate"')), /Duplicate key/);
+  await assert.rejects(readTape(raw('"n":1e0')), /Only safe integer/);
+  await assert.rejects(readTape(raw('"n":9007199254740992')), /Only safe integer/);
+  await assert.rejects(readTape(raw('"s":"\\ud800"')), /Invalid Unicode/);
+});
+
 test('rejects invalid archives, paths and undeclared files', async () => {
   await assert.rejects(readTape(fixture().subarray(0, -1)));
   await assert.rejects(readTape(fixture({}, { '../outside': audio })), /Unsafe ZIP/);
